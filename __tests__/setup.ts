@@ -40,12 +40,12 @@ Object.defineProperty(window, "IntersectionObserver", {
 });
 
 // Mock de framer-motion para evitar atrasos em animações de saída (AnimatePresence) e warnings
-vi.mock("framer-motion", () => {
-  const React = require("react");
+vi.mock("framer-motion", async () => {
+  const React = await import("react");
   
   // Função para criar componentes React padrão no lugar de motion.*
   const dummyComponent = (tagName: string) => {
-    const Component = React.forwardRef<HTMLElement, { children?: React.ReactNode } & Record<string, unknown>>(({ children, ...props }, ref) => {
+    const Component = React.forwardRef<HTMLElement, { children?: React.ReactNode; [key: string]: any }>(({ children, ...props }, ref) => {
       // Remove propriedades exclusivas do Framer Motion para evitar warnings do HTML
       const {
         initial,
@@ -55,6 +55,12 @@ vi.mock("framer-motion", () => {
         variants,
         whileInView,
         viewport,
+        drag,
+        dragConstraints,
+        dragElastic,
+        onDragEnd,
+        whileHover,
+        whileTap,
         ...cleanProps
       } = props;
       

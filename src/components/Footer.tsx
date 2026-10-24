@@ -18,6 +18,16 @@ export default function Footer() {
 
   return (
     <footer className="footer">
+      {/* Scripture Quote Header */}
+      <div className="footer-scripture">
+        <div className="container">
+          <p className="scripture-text">
+            &ldquo;Alegrei-me quando me disseram: Vamos à casa do Senhor.&rdquo;
+          </p>
+          <span className="scripture-ref">Salmos 122:1</span>
+        </div>
+      </div>
+
       <div className="container footer-container">
         {/* Column 1: Brand Info */}
         <div className="footer-brand">

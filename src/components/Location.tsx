@@ -1,9 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail, Navigation, Copy, Check } from "lucide-react";
 
 export default function Location() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(
+      "Cidade Nova III, R. SN 06, 100 - Cidade Nova, Ananindeua - PA, 67130-820"
+    );
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
   return (
     <section id="localizacao" className="location section">
       <div className="container align-center">
@@ -57,6 +68,51 @@ export default function Location() {
               <Mail size={22} style={{ flexShrink: 0 }} />
               <span>adcin.tc@gmail.com</span>
             </p>
+
+            {/* Como Chegar & Ações de Rota */}
+            <div className="location-actions">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=ADCIN+-+Templo+Central"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-route-primary"
+              >
+                <Navigation size={18} aria-hidden="true" />
+                <span>Como Chegar (Maps)</span>
+              </a>
+
+              <div className="location-actions-sub">
+                <a
+                  href="https://waze.com/ul?ll=-1.3692778,-48.4057302&navigate=yes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-route-secondary"
+                  title="Abrir rota no Waze"
+                >
+                  <i className="fab fa-waze" style={{ fontSize: "1.1rem" }} aria-hidden="true"></i>
+                  <span>Waze</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="btn-route-secondary"
+                  title="Copiar endereço completo"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={16} style={{ color: "var(--accent-color)" }} aria-hidden="true" />
+                      <span style={{ color: "var(--accent-color)" }}>Copiado!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={16} aria-hidden="true" />
+                      <span>Copiar</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </motion.div>
 
           {/* Map Container - slides from right */}
@@ -70,7 +126,7 @@ export default function Location() {
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.679014502915!2d-48.4057302!3d-1.3692777999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a46002680bafab%3A0x437493a6b086c09!2sADCIN%20-%20Templo%20Central!5e0!3m2!1spt-BR!2sbr!4v1773232418049!5m2!1spt-BR!2sbr"
               width="100%"
-              height="350"
+              height="380"
               style={{ border: 0 }}
               allowFullScreen={true}
               loading="lazy"

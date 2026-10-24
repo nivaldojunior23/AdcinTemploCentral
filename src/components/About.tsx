@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import ImageCarousel, { CarouselSlide } from "./ImageCarousel";
 
-const slides = [
+const slides: CarouselSlide[] = [
   { src: "/IMG_0313.jpg", alt: "Comunhão 1" },
   { src: "/_MG_9677.jpg", alt: "Comunhão 2" },
   { src: "/_MG_9704.jpg", alt: "Comunhão 3" },
@@ -13,15 +13,6 @@ const slides = [
 ];
 
 export default function About() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <section id="sobre" className="about section">
       <div className="container about-container">
@@ -59,32 +50,7 @@ export default function About() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
         >
-          <div className="about-image">
-            <AnimatePresence mode="popLayout">
-              <motion.img
-                key={currentSlide}
-                src={slides[currentSlide].src}
-                alt={slides[currentSlide].alt}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.05 }}
-                transition={{ duration: 0.8 }}
-                style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </AnimatePresence>
-          </div>
-          
-          {/* Slides navigation dots */}
-          <div className="about-slider-dots">
-            {slides.map((_, index) => (
-              <button
-                key={index}
-                aria-label={`Ir para foto ${index + 1}`}
-                onClick={() => setCurrentSlide(index)}
-                className={`about-slider-dot ${index === currentSlide ? "active" : ""}`}
-              />
-            ))}
-          </div>
+          <ImageCarousel slides={slides} />
         </motion.div>
       </div>
     </section>

@@ -9,8 +9,29 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Adcin Templo Central",
-  description: "Bem-vindos à Adcin Templo Central. Uma igreja evangélica em Ananindeua, fundamentada na Palavra, amando pessoas. Conheça nossos cultos e faça parte da família.",
+  metadataBase: new URL("https://adcintemplocentral.com.br"),
+  title: {
+    default: "Adcin Templo Central | Uma Família para Pertencer",
+    template: "%s | Adcin Templo Central",
+  },
+  description:
+    "Bem-vindos à Adcin Templo Central. Uma igreja evangélica em Ananindeua, fundamentada na Palavra, amando pessoas. Conheça nossos cultos e faça parte da família.",
+  keywords: [
+    "Igreja em Ananindeua",
+    "ADCIN Templo Central",
+    "Assembleia de Deus Ananindeua",
+    "Igreja evangélica Cidade Nova",
+    "Cultos em Ananindeua",
+    "Culto da Família",
+    "Escola Bíblica Ananindeua",
+    "Igreja evangélica Pará",
+  ],
+  authors: [{ name: "ADCIN Templo Central" }],
+  creator: "ADCIN Templo Central",
+  publisher: "ADCIN Templo Central",
+  alternates: {
+    canonical: "https://adcintemplocentral.com.br",
+  },
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -24,9 +45,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "pt_BR",
     url: "https://adcintemplocentral.com.br/",
+    siteName: "Adcin Templo Central",
     title: "Adcin Templo Central | Uma família para pertencer",
-    description: "Uma igreja evangélica em Ananindeua - PA construída para pessoas reais que buscam e amam a Deus. Venha nos visitar.",
+    description:
+      "Uma igreja evangélica em Ananindeua - PA construída para pessoas reais que buscam e amam a Deus. Venha nos visitar.",
     images: [
       {
         url: "https://adcintemplocentral.com.br/_MG_9831.jpg",
@@ -35,6 +59,24 @@ export const metadata: Metadata = {
         alt: "Adcin Templo Central",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Adcin Templo Central | Uma família para pertencer",
+    description:
+      "Uma igreja evangélica em Ananindeua - PA construída para pessoas reais que buscam e amam a Deus. Venha nos visitar.",
+    images: ["https://adcintemplocentral.com.br/_MG_9831.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -47,18 +89,71 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Church",
-    "name": "Adcin Templo Central",
+    "name": "ADCIN - Templo Central",
+    "alternateName": "Assembleia de Deus Cidade Nova - Templo Central",
+    "description":
+      "Uma igreja evangélica acolhedora em Ananindeua, PA, construída para pessoas reais que buscam e amam a Deus.",
     "image": "https://adcintemplocentral.com.br/_MG_9831.jpg",
+    "logo": "https://adcintemplocentral.com.br/adcinvetor.png",
+    "url": "https://adcintemplocentral.com.br/",
+    "telephone": "+55-91-98825-4884",
+    "email": "adcin.tc@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "R. SN 06, 100",
+      "streetAddress": "Cidade Nova III, R. SN 06, 100 - Cidade Nova",
       "addressLocality": "Ananindeua",
       "addressRegion": "PA",
       "postalCode": "67130-820",
-      "addressCountry": "BR"
+      "addressCountry": "BR",
     },
-    "telephone": "(91) 3235-4568",
-    "url": "https://adcintemplocentral.com.br/"
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -1.3692778,
+      "longitude": -48.4057302,
+    },
+    "hasMap": "https://maps.google.com/?q=ADCIN+-+Templo+Central",
+    "sameAs": [
+      "https://www.instagram.com/adcin.templocentral",
+      "https://www.facebook.com/adcin.templocentral",
+      "https://www.youtube.com/@adcintemplocentral.",
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "12:00",
+        "closes": "13:00",
+        "name": "Culto do Meio Dia",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Wednesday",
+        "opens": "19:00",
+        "closes": "21:00",
+        "name": "Culto de Adoração",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Friday",
+        "opens": "19:00",
+        "closes": "21:00",
+        "name": "Culto de Ensino",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "08:00",
+        "closes": "10:30",
+        "name": "Escola Bíblica",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "18:00",
+        "closes": "20:30",
+        "name": "Culto da Família",
+      },
+    ],
   };
 
   return (
@@ -77,9 +172,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={inter.className}>
-        {children}
-      </body>
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }

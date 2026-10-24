@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import ScheduleCard from "./ScheduleCard";
 
 const cultos = [
   {
@@ -9,6 +10,7 @@ const cultos = [
     day: "Segunda a Sexta",
     time: "12:00",
     desc: "Pausa diária para buscar a presença de Deus, clamar vitórias e fortalecer o espírito no meio do dia.",
+    isFeatured: false,
   },
   {
     icon: <i className="fas fa-hand-holding" aria-hidden="true"></i>,
@@ -16,6 +18,7 @@ const cultos = [
     day: "Quarta-Feira",
     time: "19:00",
     desc: "Tempo especial de entrega a Deus por meio de cânticos, comunhão sincera e meditação nas Escrituras.",
+    isFeatured: false,
   },
   {
     icon: <i className="fas fa-dove" aria-hidden="true"></i>,
@@ -23,6 +26,7 @@ const cultos = [
     day: "Sexta-Feira",
     time: "19:00",
     desc: "Reunião especialmente dedicada ao ensino profundo da Palavra e fortalecimento da fé.",
+    isFeatured: false,
   },
   {
     icon: <i className="fas fa-book-open" aria-hidden="true"></i>,
@@ -30,6 +34,7 @@ const cultos = [
     day: "Domingo",
     time: "08:00",
     desc: "Aprofunde seu conhecimento nas Escrituras Sagradas com turmas para todas as idades.",
+    isFeatured: false,
   },
   {
     icon: <i className="fas fa-pray" aria-hidden="true"></i>,
@@ -37,6 +42,7 @@ const cultos = [
     day: "Domingo",
     time: "18:00",
     desc: "Momento principal de louvor, adoração e ministração da Palavra para toda a família.",
+    isFeatured: true,
   },
 ];
 
@@ -45,13 +51,13 @@ const containerVariants = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
     },
   },
 } as const;
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   show: { 
     opacity: 1, 
     y: 0, 
@@ -95,19 +101,16 @@ export default function Schedule() {
           viewport={{ once: true, margin: "-50px" }}
         >
           {cultos.map((culto, index) => (
-            <motion.div 
-              key={index} 
-              className="schedule-card"
+            <ScheduleCard
+              key={index}
+              icon={culto.icon}
+              title={culto.title}
+              day={culto.day}
+              time={culto.time}
+              desc={culto.desc}
+              isFeatured={culto.isFeatured}
               variants={cardVariants}
-            >
-              <div className="card-icon" style={{ fontSize: "1.8rem" }}>
-                {culto.icon}
-              </div>
-              <h3>{culto.title}</h3>
-              <p className="day">{culto.day}</p>
-              <p className="time">{culto.time}</p>
-              <p className="desc">{culto.desc}</p>
-            </motion.div>
+            />
           ))}
         </motion.div>
       </div>

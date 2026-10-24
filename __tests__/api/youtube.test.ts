@@ -23,8 +23,8 @@ describe("YouTube API Route", () => {
 
     expect(response.status).toBe(200);
     expect(data.isMock).toBe(true);
-    expect(data.title).toBe("A Importância da Oração — Devocional Diário");
-    expect(data.id).toBe("z_5qxDDBwn0");
+    expect(data.title).toBe("FOFOCA: O PECADO QUE FRAGMENTA RELACIONAMENTOS // PR. JOELDER NERIAS");
+    expect(data.id).toBe("r_r8Bb6AWWY");
   });
 
   test("deve retornar o video simulado (mock) se as variaveis contiverem os placeholders padroes", async () => {
@@ -105,7 +105,7 @@ describe("YouTube API Route", () => {
 
     expect(response.status).toBe(200);
     expect(data.isMock).toBe(true);
-    expect(data.title).toBe("A Importância da Oração — Devocional Diário");
+    expect(data.title).toBe("FOFOCA: O PECADO QUE FRAGMENTA RELACIONAMENTOS // PR. JOELDER NERIAS");
 
     fetchMock.mockRestore();
   });
