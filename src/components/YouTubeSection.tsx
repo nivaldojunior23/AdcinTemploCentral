@@ -63,8 +63,8 @@ export default function YouTubeSection() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          Acompanhe nossas ministrações, devocionais e mensagens edificantes diretamente no YouTube. 
-          Um espaço preparado para fortalecer a sua jornada de fé onde quer que você esteja.
+          Acompanhe nossas ministrações, devocionais e mensagens diretamente no
+          nosso canal do YouTube.
         </motion.p>
 
         {loading ? (

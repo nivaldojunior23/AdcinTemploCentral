@@ -1,6 +1,31 @@
 "use client";
 
+import { useRef } from "react";
+import {
+  CHRISTMAS_EDITION,
+  CHRISTMAS_EDITION_ENABLED,
+} from "@/config/season";
+import SeasonalLights from "./SeasonalLights";
+
 export default function Footer() {
+  const scriptureGlowRef = useRef<HTMLDivElement | null>(null);
+
+  const handleScriptureMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!CHRISTMAS_EDITION_ENABLED || e.pointerType !== "mouse") return;
+    const glow = scriptureGlowRef.current;
+    if (!glow) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    glow.style.opacity = "1";
+    glow.style.transform = `translate3d(${x - 180}px, ${y - 110}px, 0)`;
+  };
+
+  const handleScriptureLeave = () => {
+    if (scriptureGlowRef.current) {
+      scriptureGlowRef.current.style.opacity = "0";
+    }
+  };
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     const element = document.getElementById(id);
@@ -19,12 +44,43 @@ export default function Footer() {
   return (
     <footer className="footer">
       {/* Scripture Quote Header */}
-      <div className="footer-scripture">
-        <div className="container">
-          <p className="scripture-text">
-            &ldquo;Alegrei-me quando me disseram: Vamos à casa do Senhor.&rdquo;
-          </p>
-          <span className="scripture-ref">Salmos 122:1</span>
+      <div
+        className={`footer-scripture ${
+          CHRISTMAS_EDITION_ENABLED ? "footer-scripture-christmas" : ""
+        }`}
+        onPointerMove={handleScriptureMove}
+        onPointerLeave={handleScriptureLeave}
+      >
+        <SeasonalLights variant="footer" />
+        {CHRISTMAS_EDITION_ENABLED && (
+          <div
+            ref={scriptureGlowRef}
+            className="footer-scripture-spotlight"
+            aria-hidden="true"
+          />
+        )}
+        <div className="container footer-scripture-inner">
+          {CHRISTMAS_EDITION_ENABLED ? (
+            <>
+              <p className="scripture-text">
+                &ldquo;{CHRISTMAS_EDITION.footerScripture.text}&rdquo;
+              </p>
+              <div className="footer-scripture-meta">
+                <span className="footer-scripture-rule" aria-hidden="true" />
+                <span className="scripture-ref">
+                  {CHRISTMAS_EDITION.footerScripture.reference}
+                </span>
+                <span className="footer-scripture-rule" aria-hidden="true" />
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="scripture-text">
+                &ldquo;Alegrei-me quando me disseram: Vamos à casa do Senhor.&rdquo;
+              </p>
+              <span className="scripture-ref">Salmos 122:1</span>
+            </>
+          )}
         </div>
       </div>
 

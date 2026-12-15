@@ -80,5 +80,12 @@ vi.mock("framer-motion", async () => {
       img: dummyComponent("img"),
     },
     AnimatePresence: ({ children }: { children: React.ReactNode }) => React.createElement(React.Fragment, null, children),
+    useReducedMotion: () => false,
+    useMotionValue: (initial: number) => ({
+      get: () => initial,
+      set: vi.fn(),
+    }),
+    useSpring: (value: unknown) => value,
+    useTransform: () => 0,
   };
 });

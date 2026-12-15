@@ -1,11 +1,37 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, EB_Garamond, Bodoni_Moda, Archivo_Narrow } from "next/font/google";
+import { CHRISTMAS_EDITION_ENABLED } from "@/config/season";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cantata",
+  display: "swap",
+});
+
+const archivoNarrow = Archivo_Narrow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-campaign",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -157,7 +183,12 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="pt-BR" className="scroll-smooth">
+    <html
+      lang="pt-BR"
+      className={`scroll-smooth ${inter.variable} ${ebGaramond.variable} ${bodoniModa.variable} ${archivoNarrow.variable} ${
+        CHRISTMAS_EDITION_ENABLED ? "christmas-edition" : ""
+      }`}
+    >
       <head>
         <link
           rel="stylesheet"

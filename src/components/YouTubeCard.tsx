@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 
 export interface YouTubeVideoData {
   id: string;
@@ -52,26 +53,29 @@ export default function YouTubeCard({ video, formatDate }: YouTubeCardProps) {
       <div className="youtube-info-container">
         <div className="youtube-badge-row">
           <span className="youtube-badge">
-            <i className="fab fa-youtube" style={{ color: "#ff0000", marginRight: 8, fontSize: "1rem" }} aria-hidden="true"></i>
+            <i className="fab fa-youtube youtube-badge-icon" aria-hidden="true"></i>
             Último Vídeo
           </span>
         </div>
 
-        <h3 className="youtube-title">{video.title}</h3>
+        <div className="youtube-content">
+          <h3 className="youtube-title">{video.title}</h3>
 
-        <p className="youtube-date">
-          <i className="far fa-calendar-alt" style={{ marginRight: 8, verticalAlign: "middle" }} aria-hidden="true"></i>
-          {formatDate(video.publishedAt)}
-        </p>
+          <p className="youtube-date">
+            <i className="far fa-calendar-alt" style={{ marginRight: 8, verticalAlign: "middle" }} aria-hidden="true"></i>
+            {formatDate(video.publishedAt)}
+          </p>
+        </div>
 
         <div className="youtube-btn-group">
           <a
             href={video.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn youtube-btn-watch"
+            className="btn btn-primary youtube-btn-watch"
           >
             Assistir Agora
+            <ExternalLink size={15} style={{ marginLeft: 8 }} aria-hidden="true" />
           </a>
         </div>
       </div>

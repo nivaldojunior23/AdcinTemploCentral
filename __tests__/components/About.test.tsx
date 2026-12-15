@@ -24,9 +24,9 @@ describe("Componente About", () => {
   test("deve carregar os dots de navegacao do slider de imagens e mudar o slide ativo ao clicar", () => {
     render(<About />);
 
-    // Deve ter 6 slides de imagem (conforme definido em slides array)
+    // Deve ter 7 slides de imagem (conforme definido em slides array)
     const dots = screen.getAllByRole("button", { name: /Ir para foto/i });
-    expect(dots).toHaveLength(6);
+    expect(dots).toHaveLength(7);
 
     // O primeiro slide deve estar ativo inicialmente
     expect(dots[0]).toHaveClass("active");
@@ -38,8 +38,8 @@ describe("Componente About", () => {
     expect(dots[0]).not.toHaveClass("active");
 
     // Clica no ultimo dot
-    fireEvent.click(dots[5]);
-    expect(dots[5]).toHaveClass("active");
+    fireEvent.click(dots[6]);
+    expect(dots[6]).toHaveClass("active");
     expect(dots[1]).not.toHaveClass("active");
   });
 

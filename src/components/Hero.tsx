@@ -1,11 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
+import {
+  CHRISTMAS_EDITION,
+  CHRISTMAS_EDITION_ENABLED,
+} from "@/config/season";
+import InteractiveLightField from "./InteractiveLightField";
 
 export default function Hero() {
-  const scrollToLocation = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const scrollToElement = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
     e.preventDefault();
-    const element = document.getElementById("localizacao");
+    const element = document.getElementById(id);
     if (element) {
       const headerOffset = 80;
       const elementPosition = element.getBoundingClientRect().top;
@@ -20,16 +28,37 @@ export default function Hero() {
 
   return (
     <section id="inicio" className="hero">
-      {/* Premium Ambient Corner Glows from post graphic */}
-      <div className="hero-glows" />
+      {/* Ambient Corner Glows (with subtle warm candlelight halo in December) */}
+      <div
+        className={`hero-glows ${
+          CHRISTMAS_EDITION_ENABLED ? "hero-glows-christmas" : ""
+        }`}
+      />
+
+      {/* Atmospheric interactive December golden embers and soft bokeh */}
+      <InteractiveLightField variant="hero" />
+
+      {/* Soft painted-style vertical Bethlehem starlight ray (inspired by ADCIN December posts) */}
+      {CHRISTMAS_EDITION_ENABLED && (
+        <div className="hero-starlight-ray" aria-hidden="true" />
+      )}
       
-      {/* Visual background animated particles overlay */}
+      {/* Visual background overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/40 pointer-events-none" style={{ zIndex: 2 }} />
       
-      {/* Minimalist corner tags from post graphic */}
-      <div className="hero-decor-tag top-left"></div>
-      <div className="hero-decor-tag bottom-left"></div>
-      <div className="hero-decor-tag bottom-right">CRTC</div>
+      {/* Minimalist corner tags (TEMP. DE / NATAL during December, CRTC normally) */}
+      <div className="hero-decor-tag top-left">
+        {CHRISTMAS_EDITION_ENABLED ? CHRISTMAS_EDITION.heroCorners.topLeft : ""}
+      </div>
+      <div className="hero-decor-tag top-right">
+        {CHRISTMAS_EDITION_ENABLED ? CHRISTMAS_EDITION.heroCorners.topRight : ""}
+      </div>
+      <div className="hero-decor-tag bottom-left">
+        {CHRISTMAS_EDITION_ENABLED ? CHRISTMAS_EDITION.heroCorners.bottomLeft : ""}
+      </div>
+      <div className="hero-decor-tag bottom-right">
+        {CHRISTMAS_EDITION_ENABLED ? CHRISTMAS_EDITION.heroCorners.bottomRight : "CRTC"}
+      </div>
       
       <div className="hero-content container" style={{ position: "relative", zIndex: 3 }}>
         <motion.h1
@@ -66,7 +95,7 @@ export default function Hero() {
           </a>
           <a 
             href="#localizacao" 
-            onClick={scrollToLocation} 
+            onClick={(e) => scrollToElement(e, "localizacao")} 
             className="btn btn-secondary"
           >
             Como Chegar

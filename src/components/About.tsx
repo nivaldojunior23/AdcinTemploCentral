@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import ImageCarousel, { CarouselSlide } from "./ImageCarousel";
 
 const slides: CarouselSlide[] = [
+  { src: "/_MG_9831.jpg", alt: "Igreja reunida em adoração na ADCIN Templo Central" },
   { src: "/IMG_0313.jpg", alt: "Comunhão 1" },
   { src: "/_MG_9677.jpg", alt: "Comunhão 2" },
   { src: "/_MG_9704.jpg", alt: "Comunhão 3" },

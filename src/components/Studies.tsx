@@ -43,6 +43,8 @@ export default function Studies() {
             title="Identidade"
             desc="Material completo com slides e anotações do sermão."
             link="https://drive.google.com/drive/folders/1z8BIYng0VzO4jLmLzbyUd1mekA1RVHkc?usp=drive_link"
+            image="/estudo-identidade.jpg"
+            imageAlt="Sermão da série Identidade Cristã na ADCIN Templo Central"
             onAccess={handleRedirect}
           />
         </div>
